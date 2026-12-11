@@ -1,6 +1,6 @@
 {
-  "name": "덤벨 기록",
-  "short_name": "덤벨",
+  "name": "Dumb · 덤벨 기록",
+  "short_name": "Dumb",
   "description": "가진 덤벨로 다음 무게·횟수를 추천해 주는 세트 기록 앱. 기록은 이 기기에만 저장돼요.",
   "lang": "ko",
   "start_url": "./",
