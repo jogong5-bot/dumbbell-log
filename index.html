@@ -560,6 +560,36 @@ body.rest-alarm #nums{animation:numBeat 1.1s ease-out infinite}
 .note{margin:0;font-size:13px;line-height:1.45;color:var(--sub)}.note.warn{color:#B0241A;font-weight:600}
 dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2px 삐져나와 생기던 가로 흔들림 */
 #setupT:focus{outline:none}
+.opt b em.rec{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+/* 운동 바꾸기 · 직접 추가 */
+#pick{width:min(480px,calc(100% - 24px))}
+#pick .dlg{gap:12px;padding-bottom:0}
+.pkh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 -4px;font-size:14px;font-weight:600}.pkh small{font-size:13px;font-weight:500;color:var(--sub)}
+.pksel{display:flex;flex-direction:column;gap:6px}
+.pkr{display:grid;grid-template-columns:22px 28px minmax(0,1fr) 44px 44px 44px;align-items:center;gap:4px;min-height:48px;padding:0 0 0 6px;border-radius:12px;background:var(--plate)}
+.pkr .n{font-size:12px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+.pkr b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkr button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.pkr button:disabled{opacity:.25}.pkr button.rm{color:#B0241A}
+.pkonly{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;width:100%;padding:0 12px;border:0;border-radius:12px;background:var(--plate);font-size:14px;font-weight:600;text-align:left}
+.pkonly i{flex:none;width:40px;height:24px;border-radius:12px;background:var(--faint);position:relative;transition:background .15s}
+.pkonly i::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.pkonly[aria-pressed="true"] i{background:var(--blue)}.pkonly[aria-pressed="true"] i::after{transform:translateX(16px)}
+#pkLib{display:flex;flex-direction:column;gap:14px}.pkgrp .sec{margin:0 0 6px 2px}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.pko{display:grid;grid-template-columns:28px minmax(0,1fr) 24px;align-items:center;gap:8px;min-height:52px;padding:4px 10px;border:2px solid transparent;border-radius:12px;background:var(--plate);text-align:left;width:100%}
+.pko span{min-width:0;display:flex;flex-direction:column}
+.pko b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pko small{font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pko em{font-style:normal;font-size:18px;font-weight:600;color:var(--mute);text-align:center}
+.pko[aria-pressed="true"]{border-color:var(--blue);background:#EAF2FD}.pko[aria-pressed="true"] em{color:var(--blue)}
+.pkadd{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1px dashed var(--faint)}
+.pkadd input{height:48px;border:0;border-radius:12px;background:var(--plate);padding:0 12px;font-size:16px;width:100%;min-width:0}
+.pkseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pkseg button,.pkpt button{min-height:44px;border:2px solid transparent;border-radius:12px;background:var(--plate);font-size:14px;font-weight:600;padding:0 6px}
+.pkpt{display:flex;flex-wrap:wrap;gap:6px}.pkpt button{min-width:56px}
+.pkseg button[aria-pressed="true"],.pkpt button[aria-pressed="true"]{border-color:var(--blue);background:#EAF2FD;color:var(--blue)}
+.pkmsg{font-size:13px;color:var(--sub);min-height:18px}.pkmsg.bad{color:#B0241A;font-weight:600}
+.pkfoot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;margin-top:-2px;box-shadow:0 -1px 0 var(--line);z-index:1}
 .tip{margin:0;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--plate)}
 </style>
 <style>/* unslop: 반복 애니메이션 끔, 작은 글씨 자간 0 */.addk::after,.k.hint svg,.mood>i,.today>i,.water .wave{animation:none!important}.vlab span,.today b,.rlbl small,.rlbl b{letter-spacing:0!important}</style>
@@ -645,6 +675,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     <div class="lh"><h2 id="listT">운동 목록</h2><button type="button" class="pill" id="histOpen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-7"/></svg>지난 기록 · 그래프</button></div>
     <div class="sub">운동을 누르면 바로 이동해요.</div>
     <div id="listBody" class="exlist"></div>
+    <button type="button" class="btn wide" id="pickOpen">운동 바꾸기 · 직접 추가</button>
     <div id="listFoot" style="display:flex;flex-direction:column;align-items:center"></div>
     <div class="sync">
       <div class="sync-h"><b>내 덤벨 · 운동 경력</b><span id="cfgStat"></span></div>
@@ -672,7 +703,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
 
 <dialog id="setup" aria-labelledby="setupT">
   <div class="dlg">
-    <div class="sdots" id="sDots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="sdots" id="sDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <section data-p="1">
       <div class="note warn" id="inst" hidden style="margin:0 0 12px"></div>
       <h2 id="setupT" tabindex="-1" autofocus>가진 덤벨을 알려 주세요</h2>
@@ -696,6 +727,16 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
       <div class="btns"><button type="button" class="btn" data-go="1">이전</button><button type="button" class="btn pri" id="cNext2" data-go="3">다음</button></div>
     </section>
     <section data-p="3" hidden>
+      <h2>어떤 운동을 할까요?</h2>
+      <div class="sub">그냥 '다음'을 누르면 추천 루틴으로 시작해요. 나중에 운동 목록에서 언제든 바꿀 수 있어요.</div>
+      <div class="opts">
+        <button type="button" class="opt" data-rt="def8"><b>기본 8개<em class="rec">추천</em></b><small id="cRtDef"></small></button>
+        <button type="button" class="opt" data-rt="all13"><b>13개 루틴</b><small id="cRt13"></small></button>
+        <button type="button" class="opt" data-rt="pick"><b>직접 고르기</b><small id="cRtPick"></small></button>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-go="2">이전</button><button type="button" class="btn pri" id="cNext3" data-go="4">다음</button></div>
+    </section>
+    <section data-p="4" hidden>
       <h2>시작 무게는 첫 세트에서 맞춰요</h2>
       <ol class="how">
         <li>운동마다 처음엔 앱이 가벼운 무게를 골라 줘요.</li>
@@ -704,8 +745,27 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
       </ol>
       <p class="note warn">아프거나 통증이 있으면 바로 멈추세요.</p>
       <p class="note">기록은 이 휴대폰에만 저장돼요. 설정은 운동 목록(가운데 아래 목록 버튼) 안에서 언제든 바꿀 수 있어요.</p>
-      <div class="btns"><button type="button" class="btn" data-go="2">이전</button><button type="button" class="btn pri" id="cDone">시작하기</button></div>
+      <div class="btns"><button type="button" class="btn" data-go="3" id="cBack4">이전</button><button type="button" class="btn pri" id="cDone">시작하기</button></div>
     </section>
+  </div>
+</dialog>
+<dialog id="pick" aria-labelledby="pickT">
+  <div class="dlg">
+    <h2 id="pickT">운동 바꾸기</h2>
+    <div class="sub">누르면 넣고 빼요. 위에서부터 순서대로 돌아요.</div>
+    <div class="pkh"><span>내 루틴</span><small id="pkN"></small></div>
+    <div class="pksel" id="pkSel"></div>
+    <button type="button" class="pkonly" id="pkOnly" aria-pressed="false"><span>덤벨만 있으면 되는 것만</span><i aria-hidden="true"></i></button>
+    <div id="pkLib"></div>
+    <div class="pkadd">
+      <div class="pkh"><span>목록에 없으면 직접 추가</span><small>이름 14자까지</small></div>
+      <input id="pkName" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="운동 이름 (예: 덤벨 스텝업)" aria-label="새 운동 이름">
+      <div class="pkseg" id="pkTy" role="group" aria-label="동작 크기"><button type="button" data-ty="c">큰 동작</button><button type="button" data-ty="i">작은 동작</button><button type="button" data-ty="bw">맨몸</button></div>
+      <div class="pkpt" id="pkPt" role="group" aria-label="부위"></div>
+      <div class="pkmsg" id="pkMsg" aria-live="polite"></div>
+      <button type="button" class="btn wide" id="pkAdd">추가하고 루틴에 넣기</button>
+    </div>
+    <div class="btns pkfoot"><button type="button" class="btn" id="pkCancel">취소</button><button type="button" class="btn pri" id="pkSave">저장</button></div>
   </div>
 </dialog>
 <dialog id="todayDlg" aria-labelledby="todayT">
@@ -781,9 +841,74 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   const ICONS = {"frog": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M16 39.5L28 39.5A3.5 3.5 0 0 0 28 32.5L16 32.5A3.5 3.5 0 0 0 16 39.5Z\"/><path fill=\"currentColor\" d=\"M5.5 44.5L42.5 44.5A1.5 1.5 0 0 0 42.5 41.5L5.5 41.5A1.5 1.5 0 0 0 5.5 44.5ZM13.5 36A4.5 4.5 0 1 0 4.5 36A4.5 4.5 0 1 0 13.5 36ZM18.47 38.47L30.47 26.47A3.5 3.5 0 0 0 25.53 21.53L13.53 33.53A3.5 3.5 0 0 0 18.47 38.47ZM26.23 25.77L38.23 37.77A2.5 2.5 0 0 0 41.77 34.23L29.77 22.23A2.5 2.5 0 0 0 26.23 25.77ZM40 33.5L32 33.5A2.5 2.5 0 0 0 32 38.5L40 38.5A2.5 2.5 0 0 0 40 33.5Z\"/><path class=\"a\" d=\"M33.5 24A5.5 5.5 0 1 0 22.5 24A5.5 5.5 0 1 0 33.5 24Z\"/>", "chintuck": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M33.5 8.5A4.5 4.5 0 1 0 24.5 8.5A4.5 4.5 0 1 0 33.5 8.5Z\"/><path fill=\"currentColor\" d=\"M21.5 8.5A4.5 4.5 0 1 0 12.5 8.5A4.5 4.5 0 1 0 21.5 8.5ZM20.5 22L20.5 28A3.5 3.5 0 0 0 27.5 28L27.5 22A3.5 3.5 0 0 0 20.5 22ZM21.5 28L21.5 40A2.5 2.5 0 0 0 26.5 40L26.5 28A2.5 2.5 0 0 0 21.5 28ZM38 18.25L30 18.25A1.75 1.75 0 0 0 30 21.75L38 21.75A1.75 1.75 0 0 0 38 18.25ZM28.76 21.24L31.24 23.71A1.75 1.75 0 0 0 33.71 21.24L31.24 18.76A1.75 1.75 0 0 0 28.76 21.24ZM31.24 21.24L33.71 18.76A1.75 1.75 0 0 0 31.24 16.29L28.76 18.76A1.75 1.75 0 0 0 31.24 21.24Z\"/><path class=\"a\" d=\"M27.5 19L27.5 15A3.5 3.5 0 0 0 20.5 15L20.5 19A3.5 3.5 0 0 0 27.5 19Z\"/>", "sumo": "<path fill=\"currentColor\" d=\"M5.5 44.5L42.5 44.5A1.5 1.5 0 0 0 42.5 41.5L5.5 41.5A1.5 1.5 0 0 0 5.5 44.5ZM28.5 8.5A4.5 4.5 0 1 0 19.5 8.5A4.5 4.5 0 1 0 28.5 8.5ZM20.5 17L20.5 20A3.5 3.5 0 0 0 27.5 20L27.5 17A3.5 3.5 0 0 0 20.5 17ZM20 23.5L28 23.5A3.5 3.5 0 0 0 28 16.5L20 16.5A3.5 3.5 0 0 0 20 23.5ZM9.5 28L9.5 36A2.5 2.5 0 0 0 14.5 36L14.5 28A2.5 2.5 0 0 0 9.5 28ZM33.5 28L33.5 36A2.5 2.5 0 0 0 38.5 36L38.5 28A2.5 2.5 0 0 0 33.5 28ZM21.5 20L21.5 26A2.5 2.5 0 0 0 26.5 26L26.5 20A2.5 2.5 0 0 0 21.5 20ZM26.5 25L21.5 25A1.5 1.5 0 0 0 20 26.5L20 27.5A1.5 1.5 0 0 0 21.5 29L26.5 29A1.5 1.5 0 0 0 28 27.5L28 26.5A1.5 1.5 0 0 0 26.5 25ZM26.5 33L21.5 33A1.5 1.5 0 0 0 20 34.5L20 35.5A1.5 1.5 0 0 0 21.5 37L26.5 37A1.5 1.5 0 0 0 28 35.5L28 34.5A1.5 1.5 0 0 0 26.5 33ZM24.5 28.5L23.5 28.5A1 1 0 0 0 22.5 29.5L22.5 32.5A1 1 0 0 0 23.5 33.5L24.5 33.5A1 1 0 0 0 25.5 32.5L25.5 29.5A1 1 0 0 0 24.5 28.5ZM39.75 14L39.75 6A1.75 1.75 0 0 0 36.25 6L36.25 14A1.75 1.75 0 0 0 39.75 14ZM36.76 4.76L34.29 7.24A1.75 1.75 0 0 0 36.76 9.71L39.24 7.24A1.75 1.75 0 0 0 36.76 4.76ZM36.76 7.24L39.24 9.71A1.75 1.75 0 0 0 41.71 7.24L39.24 4.76A1.75 1.75 0 0 0 36.76 7.24Z\"/><path class=\"a\" d=\"M18.23 18.23L10.23 26.23A2.5 2.5 0 0 0 13.77 29.77L21.77 21.77A2.5 2.5 0 0 0 18.23 18.23ZM26.23 21.77L34.23 29.77A2.5 2.5 0 0 0 37.77 26.23L29.77 18.23A2.5 2.5 0 0 0 26.23 21.77Z\"/>", "rdl": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M19.5 24L19.5 16A3.5 3.5 0 0 0 12.5 16L12.5 24A3.5 3.5 0 0 0 19.5 24ZM20.5 8.5A4.5 4.5 0 1 0 11.5 8.5A4.5 4.5 0 1 0 20.5 8.5Z\"/><path fill=\"currentColor\" d=\"M5.5 44.5L42.5 44.5A1.5 1.5 0 0 0 42.5 41.5L5.5 41.5A1.5 1.5 0 0 0 5.5 44.5ZM39.5 23A4.5 4.5 0 1 0 30.5 23A4.5 4.5 0 1 0 39.5 23ZM16 27.5L28 27.5A3.5 3.5 0 0 0 28 20.5L16 20.5A3.5 3.5 0 0 0 16 27.5ZM13.5 32L13.5 36A2.5 2.5 0 0 0 18.5 36L18.5 32A2.5 2.5 0 0 0 13.5 32ZM25.5 24L25.5 34A2.5 2.5 0 0 0 30.5 34L30.5 24A2.5 2.5 0 0 0 25.5 24ZM22 33.5L22 38.5A1.5 1.5 0 0 0 23.5 40L24.5 40A1.5 1.5 0 0 0 26 38.5L26 33.5A1.5 1.5 0 0 0 24.5 32L23.5 32A1.5 1.5 0 0 0 22 33.5ZM30 33.5L30 38.5A1.5 1.5 0 0 0 31.5 40L32.5 40A1.5 1.5 0 0 0 34 38.5L34 33.5A1.5 1.5 0 0 0 32.5 32L31.5 32A1.5 1.5 0 0 0 30 33.5ZM25.5 35.5L25.5 36.5A1 1 0 0 0 26.5 37.5L29.5 37.5A1 1 0 0 0 30.5 36.5L30.5 35.5A1 1 0 0 0 29.5 34.5L26.5 34.5A1 1 0 0 0 25.5 35.5Z\"/><path class=\"a\" d=\"M13.5 23L13.5 32A2.5 2.5 0 0 0 18.5 32L18.5 23A2.5 2.5 0 0 0 13.5 23Z\"/>", "lateral": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M13.5 20L13.5 32A2.5 2.5 0 0 0 18.5 32L18.5 20A2.5 2.5 0 0 0 13.5 20ZM29.5 20L29.5 32A2.5 2.5 0 0 0 34.5 32L34.5 20A2.5 2.5 0 0 0 29.5 20Z\"/><path fill=\"currentColor\" d=\"M28.5 8.5A4.5 4.5 0 1 0 19.5 8.5A4.5 4.5 0 1 0 28.5 8.5ZM20.5 17L20.5 28A3.5 3.5 0 0 0 27.5 28L27.5 17A3.5 3.5 0 0 0 20.5 17ZM18.5 28L18.5 40A2.5 2.5 0 0 0 23.5 40L23.5 28A2.5 2.5 0 0 0 18.5 28ZM24.5 28L24.5 40A2.5 2.5 0 0 0 29.5 40L29.5 28A2.5 2.5 0 0 0 24.5 28ZM12 22.5L36 22.5A2.5 2.5 0 0 0 36 17.5L12 17.5A2.5 2.5 0 0 0 12 22.5ZM10.5 14L5.5 14A1.5 1.5 0 0 0 4 15.5L4 16.5A1.5 1.5 0 0 0 5.5 18L10.5 18A1.5 1.5 0 0 0 12 16.5L12 15.5A1.5 1.5 0 0 0 10.5 14ZM10.5 22L5.5 22A1.5 1.5 0 0 0 4 23.5L4 24.5A1.5 1.5 0 0 0 5.5 26L10.5 26A1.5 1.5 0 0 0 12 24.5L12 23.5A1.5 1.5 0 0 0 10.5 22ZM8.5 17.5L7.5 17.5A1 1 0 0 0 6.5 18.5L6.5 21.5A1 1 0 0 0 7.5 22.5L8.5 22.5A1 1 0 0 0 9.5 21.5L9.5 18.5A1 1 0 0 0 8.5 17.5ZM42.5 14L37.5 14A1.5 1.5 0 0 0 36 15.5L36 16.5A1.5 1.5 0 0 0 37.5 18L42.5 18A1.5 1.5 0 0 0 44 16.5L44 15.5A1.5 1.5 0 0 0 42.5 14ZM42.5 22L37.5 22A1.5 1.5 0 0 0 36 23.5L36 24.5A1.5 1.5 0 0 0 37.5 26L42.5 26A1.5 1.5 0 0 0 44 24.5L44 23.5A1.5 1.5 0 0 0 42.5 22ZM40.5 17.5L39.5 17.5A1 1 0 0 0 38.5 18.5L38.5 21.5A1 1 0 0 0 39.5 22.5L40.5 22.5A1 1 0 0 0 41.5 21.5L41.5 18.5A1 1 0 0 0 40.5 17.5Z\"/><path class=\"a\" d=\"M16 23.5L21 23.5A3.5 3.5 0 0 0 21 16.5L16 16.5A3.5 3.5 0 0 0 16 23.5ZM27 23.5L32 23.5A3.5 3.5 0 0 0 32 16.5L27 16.5A3.5 3.5 0 0 0 27 23.5Z\"/>", "rcurl": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M17.5 28L17.5 38A2.5 2.5 0 0 0 22.5 38L22.5 28A2.5 2.5 0 0 0 17.5 28Z\"/><path fill=\"currentColor\" d=\"M20.5 8.5A4.5 4.5 0 1 0 11.5 8.5A4.5 4.5 0 1 0 20.5 8.5ZM12.5 17L12.5 28A3.5 3.5 0 0 0 19.5 28L19.5 17A3.5 3.5 0 0 0 12.5 17ZM13.5 28L13.5 40A2.5 2.5 0 0 0 18.5 40L18.5 28A2.5 2.5 0 0 0 13.5 28ZM17.5 16L17.5 28A2.5 2.5 0 0 0 22.5 28L22.5 16A2.5 2.5 0 0 0 17.5 16ZM35.5 25A3.5 3.5 0 0 0 28.5 25ZM34.5 27L29.5 27A1.5 1.5 0 0 0 28 28.5L28 29.5A1.5 1.5 0 0 0 29.5 31L34.5 31A1.5 1.5 0 0 0 36 29.5L36 28.5A1.5 1.5 0 0 0 34.5 27ZM34.5 35L29.5 35A1.5 1.5 0 0 0 28 36.5L28 37.5A1.5 1.5 0 0 0 29.5 39L34.5 39A1.5 1.5 0 0 0 36 37.5L36 36.5A1.5 1.5 0 0 0 34.5 35ZM32.5 30.5L31.5 30.5A1 1 0 0 0 30.5 31.5L30.5 34.5A1 1 0 0 0 31.5 35.5L32.5 35.5A1 1 0 0 0 33.5 34.5L33.5 31.5A1 1 0 0 0 32.5 30.5Z\"/><path class=\"a\" d=\"M20 30.5L32 30.5A2.5 2.5 0 0 0 32 25.5L20 25.5A2.5 2.5 0 0 0 20 30.5Z\"/>", "row": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M29.5 24L29.5 36A2.5 2.5 0 0 0 34.5 36L34.5 24A2.5 2.5 0 0 0 29.5 24Z\"/><path fill=\"currentColor\" d=\"M21.5 16L21.5 28A2.5 2.5 0 0 0 26.5 28L26.5 16A2.5 2.5 0 0 0 21.5 16ZM18 28.5L18 33.5A1.5 1.5 0 0 0 19.5 35L20.5 35A1.5 1.5 0 0 0 22 33.5L22 28.5A1.5 1.5 0 0 0 20.5 27L19.5 27A1.5 1.5 0 0 0 18 28.5ZM26 28.5L26 33.5A1.5 1.5 0 0 0 27.5 35L28.5 35A1.5 1.5 0 0 0 30 33.5L30 28.5A1.5 1.5 0 0 0 28.5 27L27.5 27A1.5 1.5 0 0 0 26 28.5ZM21.5 30.5L21.5 31.5A1 1 0 0 0 22.5 32.5L25.5 32.5A1 1 0 0 0 26.5 31.5L26.5 30.5A1 1 0 0 0 25.5 29.5L22.5 29.5A1 1 0 0 0 21.5 30.5Z\"/><path fill=\"currentColor\" d=\"M43.5 22A4.5 4.5 0 1 0 34.5 22A4.5 4.5 0 1 0 43.5 22ZM12 27.5L32 27.5A3.5 3.5 0 0 0 32 20.5L12 20.5A3.5 3.5 0 0 0 12 27.5ZM9.5 24L9.5 40A2.5 2.5 0 0 0 14.5 40L14.5 24A2.5 2.5 0 0 0 9.5 24ZM33.77 22.23L25.77 14.23A2.5 2.5 0 0 0 22.23 17.77L30.23 25.77A2.5 2.5 0 0 0 33.77 22.23Z\"/><path class=\"a\" d=\"M12 24.5L32 24.5A2 2 0 0 0 32 20.5L12 20.5A2 2 0 0 0 12 24.5Z\"/>", "crunch": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M24 32.5L16 32.5A3.5 3.5 0 0 0 16 39.5L24 39.5A3.5 3.5 0 0 0 24 32.5ZM13.5 36A4.5 4.5 0 1 0 4.5 36A4.5 4.5 0 1 0 13.5 36Z\"/><path fill=\"currentColor\" d=\"M5.5 44.5L42.5 44.5A1.5 1.5 0 0 0 42.5 41.5L5.5 41.5A1.5 1.5 0 0 0 5.5 44.5ZM15.5 23A4.5 4.5 0 1 0 6.5 23A4.5 4.5 0 1 0 15.5 23ZM25.77 37.77L33.77 29.77A2.5 2.5 0 0 0 30.23 26.23L22.23 34.23A2.5 2.5 0 0 0 25.77 37.77ZM30.23 29.77L38.23 37.77A2.5 2.5 0 0 0 41.77 34.23L33.77 26.23A2.5 2.5 0 0 0 30.23 29.77ZM17.99 28.47L21.53 32.01A1.5 1.5 0 0 0 23.65 32.01L24.35 31.3A1.5 1.5 0 0 0 24.35 29.18L20.82 25.65A1.5 1.5 0 0 0 18.7 25.65L17.99 26.35A1.5 1.5 0 0 0 17.99 28.47ZM23.65 22.82L27.18 26.35A1.5 1.5 0 0 0 29.3 26.35L30.01 25.65A1.5 1.5 0 0 0 30.01 23.53L26.47 19.99A1.5 1.5 0 0 0 24.35 19.99L23.65 20.7A1.5 1.5 0 0 0 23.65 22.82ZM21.88 27.41L22.59 28.12A1 1 0 0 0 24 28.12L26.12 26A1 1 0 0 0 26.12 24.59L25.41 23.88A1 1 0 0 0 24 23.88L21.88 26A1 1 0 0 0 21.88 27.41Z\"/><path class=\"a\" d=\"M26.47 33.53L18.47 25.53A3.5 3.5 0 0 0 13.53 30.47L21.53 38.47A3.5 3.5 0 0 0 26.47 33.53Z\"/>", "rfly": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M13.5 20L13.5 28A2.5 2.5 0 0 0 18.5 28L18.5 20A2.5 2.5 0 0 0 13.5 20ZM29.5 20L29.5 28A2.5 2.5 0 0 0 34.5 28L34.5 20A2.5 2.5 0 0 0 29.5 20Z\"/><path fill=\"currentColor\" d=\"M28.5 9A4.5 4.5 0 1 0 19.5 9A4.5 4.5 0 1 0 28.5 9ZM18 30L18 32A4 4 0 0 0 22 36L26 36A4 4 0 0 0 30 32L30 30A4 4 0 0 0 26 26L22 26A4 4 0 0 0 18 30ZM8 22.5L40 22.5A2.5 2.5 0 0 0 40 17.5L8 17.5A2.5 2.5 0 0 0 8 22.5ZM10.5 14L5.5 14A1.5 1.5 0 0 0 4 15.5L4 16.5A1.5 1.5 0 0 0 5.5 18L10.5 18A1.5 1.5 0 0 0 12 16.5L12 15.5A1.5 1.5 0 0 0 10.5 14ZM10.5 22L5.5 22A1.5 1.5 0 0 0 4 23.5L4 24.5A1.5 1.5 0 0 0 5.5 26L10.5 26A1.5 1.5 0 0 0 12 24.5L12 23.5A1.5 1.5 0 0 0 10.5 22ZM8.5 17.5L7.5 17.5A1 1 0 0 0 6.5 18.5L6.5 21.5A1 1 0 0 0 7.5 22.5L8.5 22.5A1 1 0 0 0 9.5 21.5L9.5 18.5A1 1 0 0 0 8.5 17.5ZM42.5 14L37.5 14A1.5 1.5 0 0 0 36 15.5L36 16.5A1.5 1.5 0 0 0 37.5 18L42.5 18A1.5 1.5 0 0 0 44 16.5L44 15.5A1.5 1.5 0 0 0 42.5 14ZM42.5 22L37.5 22A1.5 1.5 0 0 0 36 23.5L36 24.5A1.5 1.5 0 0 0 37.5 26L42.5 26A1.5 1.5 0 0 0 44 24.5L44 23.5A1.5 1.5 0 0 0 42.5 22ZM40.5 17.5L39.5 17.5A1 1 0 0 0 38.5 18.5L38.5 21.5A1 1 0 0 0 39.5 22.5L40.5 22.5A1 1 0 0 0 41.5 21.5L41.5 18.5A1 1 0 0 0 40.5 17.5Z\"/><path class=\"a\" d=\"M16 19L16 24A3 3 0 0 0 19 27L29 27A3 3 0 0 0 32 24L32 19A3 3 0 0 0 29 16L19 16A3 3 0 0 0 16 19Z\"/>", "wrist": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M30 35.5L30 40.5A1.5 1.5 0 0 0 31.5 42L32.5 42A1.5 1.5 0 0 0 34 40.5L34 35.5A1.5 1.5 0 0 0 32.5 34L31.5 34A1.5 1.5 0 0 0 30 35.5ZM38 35.5L38 40.5A1.5 1.5 0 0 0 39.5 42L40.5 42A1.5 1.5 0 0 0 42 40.5L42 35.5A1.5 1.5 0 0 0 40.5 34L39.5 34A1.5 1.5 0 0 0 38 35.5ZM33.5 37.5L33.5 38.5A1 1 0 0 0 34.5 39.5L37.5 39.5A1 1 0 0 0 38.5 38.5L38.5 37.5A1 1 0 0 0 37.5 36.5L34.5 36.5A1 1 0 0 0 33.5 37.5ZM34.5 20L34.5 34A1.5 1.5 0 0 0 37.5 34L37.5 20A1.5 1.5 0 0 0 34.5 20Z\"/><path fill=\"currentColor\" d=\"M16.5 8.5A4.5 4.5 0 1 0 7.5 8.5A4.5 4.5 0 1 0 16.5 8.5ZM8.5 17L8.5 28A3.5 3.5 0 0 0 15.5 28L15.5 17A3.5 3.5 0 0 0 8.5 17ZM9.5 28L9.5 40A2.5 2.5 0 0 0 14.5 40L14.5 28A2.5 2.5 0 0 0 9.5 28ZM12 18.5L20 18.5A2.5 2.5 0 0 0 20 13.5L12 13.5A2.5 2.5 0 0 0 12 18.5ZM39.5 16A3.5 3.5 0 1 0 32.5 16A3.5 3.5 0 1 0 39.5 16ZM34.5 20L34.5 24A1.5 1.5 0 0 0 37.5 24L37.5 20A1.5 1.5 0 0 0 34.5 20ZM30 25.5L30 30.5A1.5 1.5 0 0 0 31.5 32L32.5 32A1.5 1.5 0 0 0 34 30.5L34 25.5A1.5 1.5 0 0 0 32.5 24L31.5 24A1.5 1.5 0 0 0 30 25.5ZM38 25.5L38 30.5A1.5 1.5 0 0 0 39.5 32L40.5 32A1.5 1.5 0 0 0 42 30.5L42 25.5A1.5 1.5 0 0 0 40.5 24L39.5 24A1.5 1.5 0 0 0 38 25.5ZM33.5 27.5L33.5 28.5A1 1 0 0 0 34.5 29.5L37.5 29.5A1 1 0 0 0 38.5 28.5L38.5 27.5A1 1 0 0 0 37.5 26.5L34.5 26.5A1 1 0 0 0 33.5 27.5Z\"/><path class=\"a\" d=\"M20 18.5L30 18.5A2.5 2.5 0 0 0 30 13.5L20 13.5A2.5 2.5 0 0 0 20 18.5Z\"/>", "curl": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M17.5 28L17.5 38A2.5 2.5 0 0 0 22.5 38L22.5 28A2.5 2.5 0 0 0 17.5 28Z\"/><path fill=\"currentColor\" d=\"M20.5 8.5A4.5 4.5 0 1 0 11.5 8.5A4.5 4.5 0 1 0 20.5 8.5ZM12.5 17L12.5 28A3.5 3.5 0 0 0 19.5 28L19.5 17A3.5 3.5 0 0 0 12.5 17ZM13.5 28L13.5 40A2.5 2.5 0 0 0 18.5 40L18.5 28A2.5 2.5 0 0 0 13.5 28ZM21.77 29.77L29.77 21.77A2.5 2.5 0 0 0 26.23 18.23L18.23 26.23A2.5 2.5 0 0 0 21.77 29.77ZM24.5 20A3.5 3.5 0 0 0 31.5 20ZM30.5 6L25.5 6A1.5 1.5 0 0 0 24 7.5L24 8.5A1.5 1.5 0 0 0 25.5 10L30.5 10A1.5 1.5 0 0 0 32 8.5L32 7.5A1.5 1.5 0 0 0 30.5 6ZM30.5 14L25.5 14A1.5 1.5 0 0 0 24 15.5L24 16.5A1.5 1.5 0 0 0 25.5 18L30.5 18A1.5 1.5 0 0 0 32 16.5L32 15.5A1.5 1.5 0 0 0 30.5 14ZM28.5 9.5L27.5 9.5A1 1 0 0 0 26.5 10.5L26.5 13.5A1 1 0 0 0 27.5 14.5L28.5 14.5A1 1 0 0 0 29.5 13.5L29.5 10.5A1 1 0 0 0 28.5 9.5Z\"/><path class=\"a\" d=\"M17 16L17 28A3 3 0 0 0 23 28L23 16A3 3 0 0 0 17 16Z\"/>", "neck": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M13.5 36A4.5 4.5 0 1 0 4.5 36A4.5 4.5 0 1 0 13.5 36Z\"/><path fill=\"currentColor\" d=\"M5.5 44.5L42.5 44.5A1.5 1.5 0 0 0 42.5 41.5L5.5 41.5A1.5 1.5 0 0 0 5.5 44.5ZM13.5 27A4.5 4.5 0 1 0 4.5 27A4.5 4.5 0 1 0 13.5 27ZM16 39.5L28 39.5A3.5 3.5 0 0 0 28 32.5L16 32.5A3.5 3.5 0 0 0 16 39.5ZM28 38.5L40 38.5A2.5 2.5 0 0 0 40 33.5L28 33.5A2.5 2.5 0 0 0 28 38.5Z\"/><path class=\"a\" d=\"M18.91 34.06L15.91 29.56A3.5 3.5 0 0 0 10.09 33.44L13.09 37.94A3.5 3.5 0 0 0 18.91 34.06Z\"/>", "l2h": "<path fill=\"currentColor\" opacity=\"0.25\" d=\"M18.23 18.23L10.23 26.23A2.5 2.5 0 0 0 13.77 29.77L21.77 21.77A2.5 2.5 0 0 0 18.23 18.23ZM26.23 21.77L34.23 29.77A2.5 2.5 0 0 0 37.77 26.23L29.77 18.23A2.5 2.5 0 0 0 26.23 21.77Z\"/><path fill=\"currentColor\" d=\"M28.5 8.5A4.5 4.5 0 1 0 19.5 8.5A4.5 4.5 0 1 0 28.5 8.5ZM20.5 17L20.5 28A3.5 3.5 0 0 0 27.5 28L27.5 17A3.5 3.5 0 0 0 20.5 17ZM18.5 28L18.5 40A2.5 2.5 0 0 0 23.5 40L23.5 28A2.5 2.5 0 0 0 18.5 28ZM24.5 28L24.5 40A2.5 2.5 0 0 0 29.5 40L29.5 28A2.5 2.5 0 0 0 24.5 28ZM21.77 18.23L13.77 10.23A2.5 2.5 0 0 0 10.23 13.77L18.23 21.77A2.5 2.5 0 0 0 21.77 18.23ZM29.77 21.77L37.77 13.77A2.5 2.5 0 0 0 34.23 10.23L26.23 18.23A2.5 2.5 0 0 0 29.77 21.77ZM8.53 4.99L4.99 8.53A1.5 1.5 0 0 0 4.99 10.65L5.7 11.35A1.5 1.5 0 0 0 7.82 11.35L11.35 7.82A1.5 1.5 0 0 0 11.35 5.7L10.65 4.99A1.5 1.5 0 0 0 8.53 4.99ZM14.18 10.65L10.65 14.18A1.5 1.5 0 0 0 10.65 16.3L11.35 17.01A1.5 1.5 0 0 0 13.47 17.01L17.01 13.47A1.5 1.5 0 0 0 17.01 11.35L16.3 10.65A1.5 1.5 0 0 0 14.18 10.65ZM9.59 8.88L8.88 9.59A1 1 0 0 0 8.88 11L11 13.12A1 1 0 0 0 12.41 13.12L13.12 12.41A1 1 0 0 0 13.12 11L11 8.88A1 1 0 0 0 9.59 8.88ZM30.99 13.47L34.53 17.01A1.5 1.5 0 0 0 36.65 17.01L37.35 16.3A1.5 1.5 0 0 0 37.35 14.18L33.82 10.65A1.5 1.5 0 0 0 31.7 10.65L30.99 11.35A1.5 1.5 0 0 0 30.99 13.47ZM36.65 7.82L40.18 11.35A1.5 1.5 0 0 0 42.3 11.35L43.01 10.65A1.5 1.5 0 0 0 43.01 8.53L39.47 4.99A1.5 1.5 0 0 0 37.35 4.99L36.65 5.7A1.5 1.5 0 0 0 36.65 7.82ZM34.88 12.41L35.59 13.12A1 1 0 0 0 37 13.12L39.12 11A1 1 0 0 0 39.12 9.59L38.41 8.88A1 1 0 0 0 37 8.88L34.88 11A1 1 0 0 0 34.88 12.41Z\"/><path class=\"a\" d=\"M19 24L29 24A3.5 3.5 0 0 0 29 17L19 17A3.5 3.5 0 0 0 19 24Z\"/>"};
   const icon = (ex, size, state) => {
     const ink = state === 'done' ? '#AEAEB2' : '#1C1C1E', ac = state === 'done' ? '#AEAEB2' : '#0A66D1';
-    return '<svg class="ic" aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" style="--ac:' + ac + ';color:' + ink + '">' + (ICONS[ex] || '') + '</svg>';
+    return '<svg class="ic" aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 48 48" style="--ac:' + ac + ';color:' + ink + '">' + exIcon(ex) + '</svg>';
   };
-  const ORDER = ['frog', 'chintuck', 'sumo', 'rdl', 'lateral', 'rcurl', 'row', 'crunch', 'rfly', 'wrist', 'curl', 'neck', 'l2h'];
+  let ORDER = ['frog', 'chintuck', 'sumo', 'rdl', 'lateral', 'rcurl', 'row', 'crunch', 'rfly', 'wrist', 'curl', 'neck', 'l2h'];
+
+  /* ---------- 운동 목록(라이브러리) · 내 루틴 · 직접 추가 ----------
+     진도 계산은 운동마다 같음 — 운동이 갖는 값(start·type·bw)만 다름. part = 부위(묶음·그림·같은 근육 피로), need = 덤벨 말고 필요한 것 */
+  const OLD13 = ORDER.slice();
+  const DEF8 = ['goblet', 'rdl', 'fpress', 'orow', 'spress', 'lateral', 'curl', 'ohext'];
+  const R_MAX = 20, NAME_MAX = 14;
+  const PARTS = ['다리', '등', '가슴', '어깨', '팔', '배', '목·손목'];
+  const PART_ICON = { '다리': 'sumo', '등': 'row', '가슴': 'l2h', '어깨': 'lateral', '팔': 'curl', '배': 'crunch', '목·손목': 'chintuck' };
+  Object.entries({ frog: '다리', chintuck: '목·손목', sumo: '다리', rdl: '다리', lateral: '어깨', rcurl: '팔', row: '등', crunch: '배', rfly: '등', wrist: '목·손목', curl: '팔', neck: '목·손목', l2h: '가슴' }).forEach(([k, p]) => { EX[k].part = p; });
+  EX.wrist.need = '막대·줄';
+  /* 새 운동: 시작 무게는 지금 13개와 견줘 보수적으로 (한 손 덤벨 하나 기준, 경력 배수는 따로 곱함) */
+  Object.assign(EX, {
+    goblet:   { name: '고블릿 스쿼트', short: '고블릿 스쿼트', part: '다리', start: 8, type: 'c', tip: '덤벨 하나를 가슴 앞에 세워 안고 등을 편 채 앉았다 일어나요.' },
+    lunge:    { name: '덤벨 런지', short: '런지', part: '다리', start: 5, type: 'c', tip: '양손에 덤벨을 들고 한 발 앞으로 내디뎌 뒷무릎이 바닥 가까이 갈 때까지 내려갔다 돌아와요.' },
+    split:    { name: '스플릿 스쿼트', short: '스플릿 스쿼트', part: '다리', start: 5, type: 'c', tip: '발을 앞뒤로 벌린 자리에서 그대로 수직으로 내려갔다 올라와요. 한쪽씩 같은 횟수.' },
+    bulg:     { name: '불가리안 스플릿 스쿼트', short: '불가리안 스쿼트', part: '다리', start: 4, type: 'c', need: '의자·벤치', tip: '뒷발을 의자에 올리고 앞다리로 앉았다 일어나요. 한쪽씩 같은 횟수.' },
+    hipthr:   { name: '덤벨 힙 쓰러스트', short: '힙 쓰러스트', part: '다리', start: 10, type: 'c', need: '의자·벤치', tip: '등 윗부분을 의자에 기대고 골반 위 덤벨을 엉덩이 힘으로 밀어 올려요.' },
+    gbridge:  { name: '덤벨 글루트 브리지', short: '글루트 브리지', part: '다리', start: 8, type: 'c', tip: '바닥에 누워 골반 위에 덤벨을 얹고 엉덩이를 들어 올렸다 내려요.' },
+    calf:     { name: '카프 레이즈', short: '카프 레이즈', part: '다리', start: 8, type: 'i', tip: '양손에 덤벨을 들고 서서 발뒤꿈치를 끝까지 들었다 천천히 내려요.' },
+    orow:     { name: '원암 덤벨 로우', short: '원암 로우', part: '등', start: 8, type: 'c', tip: '한 손을 무릎에 짚고 등을 편 채 다른 손 덤벨을 옆구리로 당겨요. 한쪽씩 같은 횟수.' },
+    shrug:    { name: '덤벨 슈러그', short: '슈러그', part: '등', start: 10, type: 'i', tip: '양손에 덤벨을 들고 어깨를 귀 쪽으로 곧게 올렸다 내려요.' },
+    pullover: { name: '덤벨 풀오버', short: '풀오버', part: '등', start: 5, type: 'i', tip: '바닥에 누워 덤벨 하나를 두 손으로 잡고 팔을 살짝 굽힌 채 머리 뒤로 넘겼다 가슴 위로 가져와요.' },
+    fpress:   { name: '덤벨 플로어 프레스', short: '플로어 프레스', part: '가슴', start: 7, type: 'c', tip: '바닥에 누워 팔꿈치가 바닥에 닿을 때까지 내렸다 가슴 위로 밀어 올려요.' },
+    pushup:   { name: '푸시업', short: '푸시업', part: '가슴', bw: true, tip: '몸을 일자로 유지하고 가슴이 바닥 가까이 갈 때까지 내려갔다 밀어 올려요. 힘들면 무릎을 대고.' },
+    ffly:     { name: '덤벨 플로어 플라이', short: '플로어 플라이', part: '가슴', start: 4, type: 'i', tip: '바닥에 누워 팔을 살짝 굽힌 채 양옆으로 벌렸다 가슴 위에서 모아요.' },
+    bpress:   { name: '덤벨 벤치 프레스', short: '벤치 프레스', part: '가슴', start: 7, type: 'c', need: '벤치', tip: '벤치에 누워 덤벨을 가슴 옆까지 내렸다 위로 밀어 올려요.' },
+    incline:  { name: '인클라인 덤벨 프레스', short: '인클라인 프레스', part: '가슴', start: 6, type: 'c', need: '벤치', tip: '등받이를 세운 벤치에 기대 덤벨을 위쪽 가슴에서 비스듬히 밀어 올려요.' },
+    spress:   { name: '덤벨 숄더 프레스', short: '숄더 프레스', part: '어깨', start: 6, type: 'c', tip: '덤벨을 어깨 높이에 두고 머리 위로 곧게 밀어 올렸다 내려요. 허리는 젖히지 않게.' },
+    arnold:   { name: '아놀드 프레스', short: '아놀드 프레스', part: '어깨', start: 5, type: 'c', tip: '손바닥이 나를 보게 시작해 밀어 올리면서 손목을 돌려 앞을 보게 해요.' },
+    frontr:   { name: '프론트 레이즈', short: '프론트 레이즈', part: '어깨', start: 3, type: 'i', tip: '덤벨을 허벅지 앞에서 어깨 높이까지 앞으로 들었다 천천히 내려요.' },
+    hammer:   { name: '해머 컬', short: '해머 컬', part: '팔', start: 6, type: 'i', tip: '손바닥이 서로 마주 보게 덤벨을 쥐고 팔꿈치를 고정한 채 굽혀 올려요.' },
+    ohext:    { name: '오버헤드 익스텐션', short: '오버헤드 익스텐션', part: '팔', start: 6, type: 'i', tip: '덤벨 하나를 두 손으로 머리 위로 들고 팔꿈치만 굽혀 머리 뒤로 내렸다 펴요.' },
+    kickback: { name: '덤벨 킥백', short: '킥백', part: '팔', start: 3, type: 'i', tip: '상체를 숙이고 팔꿈치를 옆구리에 붙인 채 덤벨을 뒤로 쭉 펴요.' },
+    skull:    { name: '라잉 트라이셉 익스텐션', short: '라잉 익스텐션', part: '팔', start: 4, type: 'i', tip: '바닥에 누워 팔을 세운 채 팔꿈치만 굽혀 덤벨을 귀 옆까지 내렸다 펴요.' },
+    plank:    { name: '플랭크', short: '플랭크', part: '배', bw: true, tip: '팔꿈치와 발끝으로 몸을 일자로 버텨요. 30초~1분, 허리가 처지지 않게.' },
+    russian:  { name: '러시안 트위스트', short: '러시안 트위스트', part: '배', start: 4, type: 'f', tip: '앉아서 상체를 살짝 뒤로 기울이고 덤벨을 쥔 채 몸통을 좌우로 돌려요.' },
+    sidebend: { name: '덤벨 사이드 벤드', short: '사이드 벤드', part: '배', start: 8, type: 'i', tip: '한 손에 덤벨을 들고 서서 옆구리를 천천히 옆으로 굽혔다 펴요. 한쪽씩.' },
+    wcurl:    { name: '리스트 컬', short: '리스트 컬', part: '목·손목', start: 4, type: 'i', tip: '팔뚝을 허벅지에 올리고 손바닥이 위를 보게 덤벨을 쥔 채 손목만 굽혀 올려요.' }
+  });
+  /* 직접 추가한 운동: data.custom = { u_키: { name, type: 'c'|'i'|'bw', part } } → EX에 합침. 시작 무게는 자동(큰 6 · 작은 3) */
+  const CK_RE = /^u_[a-z0-9]{1,20}$/, CTYPES = { c: '큰 동작', i: '작은 동작', bw: '맨몸' };
+  const normName = (v) => String(v).replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
+  const nameKey = (v) => normName(v).replace(/\s/g, '').toLowerCase();
+  function cleanCustomDef(d) {
+    if (!d || typeof d !== 'object' || typeof d.name !== 'string') return null;
+    const name = normName(d.name);
+    if (!name || [...name].length > NAME_MAX || !CTYPES[d.type] || !PARTS.includes(d.part)) return null;
+    return { name, type: d.type, part: d.part };
+  }
+  const exOfCustom = (d) => (d.type === 'bw' ? { name: d.name, short: d.name, part: d.part, bw: true, custom: true, tip: '' }
+    : { name: d.name, short: d.name, part: d.part, start: d.type === 'c' ? 6 : 3, type: d.type, custom: true, tip: '' });
+  /* 받은 정의 합치기: 이미 있는 키는 그대로(내 기기 것 우선), 새 키만 받음 · 라이브러리 키는 못 덮음 */
+  function mergeCustom(src) {
+    data.custom = data.custom && typeof data.custom === 'object' && !Array.isArray(data.custom) ? data.custom : {};
+    let n = 0;
+    if (src && typeof src === 'object' && !Array.isArray(src)) Object.keys(src).slice(0, 200).forEach((k) => {
+      if (!CK_RE.test(k) || data.custom[k] || (EX[k] && !EX[k].custom)) return;
+      const d = cleanCustomDef(src[k]); if (!d) return;
+      data.custom[k] = d; EX[k] = exOfCustom(d); n++;
+    });
+    return n;
+  }
+  const cleanRoutine = (a) => { if (!Array.isArray(a)) return null; const out = []; a.forEach((k) => { if (typeof k === 'string' && EX[k] && !out.includes(k) && out.length < R_MAX) out.push(k); }); return out.length ? out : null; };
+  const sameArr = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const exIcon = (ex) => ICONS[ex] || ICONS[PART_ICON[(EX[ex] || {}).part]] || '';
 
   /* ---------- storage ---------- */
   let mem = null;
@@ -792,6 +917,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   const persist = () => { saveLocal(); queueSync(); };
   let data = load();
   if (!data || !Array.isArray(data.sets)) data = { sets: [], dayDate: '', idx: 0 };
+  { const c0 = data.custom; data.custom = {}; mergeCustom(c0); }   /* 직접 추가 운동 정의를 먼저 합친 뒤 세트를 거름 */
   data.sets = data.sets.filter((s) => EX[s.ex]);
   /* (원본의 '가상 더미 날짜' 처리 — 이 버전은 REAL_FROM이 비어 있어 아무 세트도 해당 없음) */
   const REAL_FROM = '';   /* 원본(사용자 한 명)의 '가상 더미' 경계 — 이 버전은 쓰지 않음 */
@@ -812,6 +938,9 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     return o;
   }
   data.cfg = cleanCfg(data.cfg);
+  /* 내 루틴: 없으면 — 이미 쓰던 사람(설정 끝 또는 기록 있음)은 예전 13개 그대로, 처음 쓰는 사람은 기본 8개(처음 설정에서 고름) */
+  data.routine = cleanRoutine(data.routine) || (data.cfg.done || data.sets.length ? OLD13.slice() : DEF8.slice());
+  ORDER = data.routine.slice();
   function applyCfg() { WS = wsOf(data.cfg); if (!WS.length) WS = [data.cfg.min]; MIN_W = WS[0]; MAX_W = WS[WS.length - 1]; }
   applyCfg();
   /* 가진 덤벨 중 바로 위·아래 무게 (없으면 undefined), 가장 가까운 무게 */
@@ -925,14 +1054,27 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   const MUSCLE = { frog: ['둔근'], chintuck: ['목'], sumo: ['대퇴사두', '둔근', '내전근'], rdl: ['햄스트링', '둔근', '척추기립근', '악력'],
     lateral: ['측면 어깨'], rcurl: ['이두', '전완', '악력'], row: ['등', '후면 어깨', '이두', '악력'], crunch: ['복근'], rfly: ['후면 어깨', '등'],
     wrist: ['전완', '악력'], curl: ['이두', '전완'], neck: ['목'], l2h: ['가슴', '전면 어깨'] };
+  Object.assign(MUSCLE, { goblet: ['대퇴사두', '둔근'], lunge: ['대퇴사두', '둔근', '악력'], split: ['대퇴사두', '둔근'], bulg: ['대퇴사두', '둔근'],
+    hipthr: ['둔근', '햄스트링'], gbridge: ['둔근', '햄스트링'], calf: ['종아리'], orow: ['등', '후면 어깨', '이두', '악력'], shrug: ['승모근', '악력'],
+    pullover: ['등', '가슴', '삼두'], fpress: ['가슴', '삼두', '전면 어깨'], pushup: ['가슴', '삼두', '전면 어깨'], ffly: ['가슴', '전면 어깨'],
+    bpress: ['가슴', '삼두', '전면 어깨'], incline: ['가슴', '전면 어깨', '삼두'], spress: ['전면 어깨', '측면 어깨', '삼두'], arnold: ['전면 어깨', '측면 어깨', '삼두'],
+    frontr: ['전면 어깨'], hammer: ['이두', '전완', '악력'], ohext: ['삼두'], kickback: ['삼두'], skull: ['삼두'], plank: ['복근'], russian: ['복근'],
+    sidebend: ['복근', '악력'], wcurl: ['전완', '악력'] });
+  /* 직접 추가 운동은 부위로 같은 근육을 이음 */
+  const PART_MUS = { '다리': ['대퇴사두', '둔근', '햄스트링'], '등': ['등', '후면 어깨', '이두', '악력'], '가슴': ['가슴', '삼두', '전면 어깨'],
+    '어깨': ['전면 어깨', '측면 어깨'], '팔': ['이두', '삼두', '전완'], '배': ['복근'], '목·손목': ['목', '전완', '악력'] };
+  const musOf = (e) => MUSCLE[e] || PART_MUS[(EX[e] || {}).part] || [];
+  /* 루틴 + 루틴 밖이지만 기록이 있을 수 있는 운동 (오늘 현황·피로·지난 기록이 루틴에서 뺀 운동도 보게) */
+  const allEx = () => ORDER.concat(Object.keys(EX).filter((e) => !ORDER.includes(e)));
+  const histEx = () => { const by = byExM(); return ORDER.concat(Object.keys(EX).filter((e) => !ORDER.includes(e) && by[e] && by[e].some((s) => !s.sample))); };
   function dayFatigue(ex) {
     const list = [];
-    ORDER.forEach((e) => {
+    allEx().forEach((e) => {
       if (e === ex || isBw(e)) return;
       const xs = todaySets(e).filter((s) => typeof s.P === 'number' && s.P > 0);
       if (!xs.length) return;
       const dev = xs.reduce((a, s) => a + Math.min(0, eff(s) / s.P - 1), 0) / xs.length;
-      list.push({ e, dev, ov: (MUSCLE[e] || []).filter((m) => (MUSCLE[ex] || []).includes(m)) });
+      list.push({ e, dev, ov: musOf(e).filter((m) => musOf(ex).includes(m)) });
     });
     const ovl = list.filter((x) => x.ov.length), worst = ovl.length ? ovl.reduce((a, x) => (x.dev < a.dev ? x : a)) : null;
     const loc = worst ? worst.dev : 0, sys = list.length ? DAY_SYS * list.reduce((a, x) => a + x.dev, 0) / list.length : 0;
@@ -1363,6 +1505,23 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     for (let k = 1; k <= ORDER.length; k++) { const i = (from + k) % ORDER.length; if (doneCount(ORDER[i]) < nSets(ORDER[i])) return i; }
     return -1;
   }
+  /* 루틴 바꾸기: 지금 운동은 그대로 가리키고, 빠졌으면 예전 순서에서 다음으로 남은 운동으로. 이번 바퀴 기록(data.cyc)은 그대로 → 다시 넣으면 이어짐 */
+  function setRoutine(keys) {
+    const old = ORDER, i0 = data.idx >= 0 && data.idx < old.length ? data.idx : 0;
+    let ni = keys.indexOf(old[i0]);
+    for (let k = 1; ni < 0 && k < old.length; k++) ni = keys.indexOf(old[(i0 + k) % old.length]);
+    const gone = !keys.includes(old[i0]);
+    ORDER = keys.slice(); data.routine = keys.slice(); data.idx = ni < 0 ? 0 : ni;
+    /* 지금 운동이 빠졌고 넘어간 운동이 이번 바퀴에 이미 끝났으면 아직 안 한 다음 운동으로 */
+    if (gone && doneCount(ORDER[data.idx]) >= nSets(ORDER[data.idx])) { const k = nextIncomplete(data.idx); if (k >= 0) data.idx = k; }
+    try { listIdx = -1; } catch (e) {}
+    pruneCustom();
+  }
+  /* 직접 추가 운동 정의는 루틴에 있거나 기록이 있을 때만 남김 (기록이 있으면 지난 기록에서 계속 보이고 다시 넣으면 이어짐) */
+  function pruneCustom() {
+    const by = byExM(), lastEx0 = data.cyc && data.cyc.last && data.cyc.last.ex;
+    Object.keys(data.custom).forEach((k) => { if (!ORDER.includes(k) && !(by[k] && by[k].length) && k !== lastEx0) { delete data.custom[k]; delete EX[k]; } });
+  }
 
   /* ---------- state ---------- */
   const cur = { w: 10, r: 10 };
@@ -1557,7 +1716,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   function todayStat() {
     const plan = (() => { try { return restCfg.set || 90; } catch (e) { return 90; } })();
     const rows = [];
-    ORDER.forEach((e) => {
+    allEx().forEach((e) => {
       if (isBw(e)) return;
       const xs = todaySets(e); if (!xs.length) return;
       const dv = xs.filter((x) => x.P > 0).map((x) => pct(e10(x.w, x.r), x.P));
@@ -1667,9 +1826,9 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     return ps.length ? median(ps) : 120e3;
   }
   /* 오늘 한 바퀴: 오늘 처음 시작한 운동부터 13개 운동. 한 바퀴를 다 돌면 그 뒤 첫 세트부터 다음 바퀴 */
-  const dayLap = memo(() => dayLap0(), () => data.idx + '|' + JSON.stringify(data.cyc));
+  const dayLap = memo(() => dayLap0(), () => data.idx + '|' + ORDER.join(',') + '|' + JSON.stringify(data.cyc));
   function dayLap0() {
-    const t = todaySets().filter((s) => !s.sample);
+    const t = todaySets().filter((s) => !s.sample && ORDER.includes(s.ex));   /* 루틴에서 뺀 운동의 오늘 세트는 바퀴 계산에서 제외 */
     let i0 = data.idx, t0 = Infinity, endTs = 0, k0 = 0;
     for (;;) {
       const first = t.find((s) => s.ts > endTs);
@@ -2207,14 +2366,14 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     const all = todaySets(), s = all[all.length - 1], pl = data.cyc.last;
     /* 마지막 동작이 세트 추가·생략이면 그것부터 취소 */
     if (pl && (!s || pl.ts > s.ts)) {
-      clearPlan(pl.ex); hideDone(); stopRest(); data.idx = ORDER.indexOf(pl.ex); persist();
+      clearPlan(pl.ex); hideDone(); stopRest(); if (ORDER.includes(pl.ex)) data.idx = ORDER.indexOf(pl.ex); persist();
       render(); buzz(10); sfx('undo'); toast('되돌렸어요 · ' + EX[pl.ex].short + ' ' + SETS + '세트로'); return;
     }
     if (!s) return;
     clearPlan(s.ex);
     data.sets = data.sets.filter((x) => x.id !== s.id); tomb(s.id);
     hideDone(); stopRest();
-    data.idx = ORDER.indexOf(s.ex);
+    if (ORDER.includes(s.ex)) data.idx = ORDER.indexOf(s.ex);
     persist();
     if (!isBw(s.ex)) { cur.w = s.w; cur.r = s.r; } else { cur.w = 0; cur.r = 0; }
     cur.auto = false;
@@ -2305,7 +2464,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   let stopShown = '';
   function stopAdvice() {
     const rows = [];
-    ORDER.forEach((e) => {
+    allEx().forEach((e) => {
       if (isBw(e)) return;
       const xs = todaySets(e).filter((x) => x.P > 0); if (!xs.length) return;
       rows.push({ e, dev: xs.reduce((a, x) => a + pct(eff(x), x.P), 0) / xs.length, t: xs[xs.length - 1].ts });
@@ -2562,7 +2721,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   /* ---------- 백업 파일 ---------- */
   $('bkSave').addEventListener('click', () => {
     if (!data.sets.length) { toast('아직 기록이 없어요'); return; }
-    const blob = new Blob([JSON.stringify({ app: KEY, exported: new Date().toISOString(), cfg: data.cfg, sets: data.sets, deleted: data.deleted || [] })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: KEY, exported: new Date().toISOString(), cfg: data.cfg, routine: ORDER.slice(), custom: data.custom, sets: data.sets, deleted: data.deleted || [] })], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dbp-backup-' + today() + '.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast('기록 파일을 저장했어요 · 다운로드 폴더를 확인하세요', 3200);
@@ -2572,12 +2731,15 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   $('bkFile').addEventListener('change', async (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
     try {
-      const j = JSON.parse(await f.text()), arr = Array.isArray(j) ? j : j.sets;
+      const j = JSON.parse(await f.text()), arr = Array.isArray(j) ? j : j && j.sets;
       if (!Array.isArray(arr)) throw 0;
       const have = new Set(data.sets.map((s) => s.id).concat(data.deleted || []));   /* 지운 세트는 다시 살리지 않음 */
+      const was = data.sets.filter((s) => !s.sample).length;
+      /* 직접 추가 운동 정의를 먼저 합침(이름 길이·종류·부위 검사) → 그 운동 세트도 버려지지 않음 */
+      if (!Array.isArray(j)) mergeCustom(j.custom);
       let added = 0;
       arr.forEach((s) => {
-        if (!s || have.has(s.id)) return;
+        if (!s || typeof s !== 'object' || have.has(s.id) || typeof s.ex !== 'string' || !EX[s.ex]) return;
         const x = { ...s, id: s.id === undefined ? uid() : s.id, ts: num(s.ts) ? s.ts : Date.now(), w: isBw(s.ex) ? 0 : numW(s.w), r: isBw(s.ex) ? 0 : clampR(s.r) };
         if (isDummy(x)) x.sample = true;
         if (!x.sample) delete x.sample;
@@ -2587,9 +2749,12 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
         data.sets.push(o); have.add(o.id); added++;
       });
       if (fromSetup && j.cfg) { data.cfg = cleanCfg(Object.assign({}, j.cfg, { done: true })); applyCfg(); $('setup').close(); askPersist(); }
-      persist(); prefill(); render(); $('list').close();
+      /* 루틴: 처음 설정에서 가져오거나 이 기기에 기록이 없었으면 파일의 루틴(없으면 옛 백업 = 13개), 아니면 지금 루틴 유지 */
+      const jr = Array.isArray(j) ? null : cleanRoutine(j.routine);
+      if ((fromSetup || !was) && (jr || added)) setRoutine(jr || OLD13.slice()); else pruneCustom();
+      hideDone(); persist(); prefill(); render(); $('list').close();
       toast(added ? added + '세트를 불러왔어요' : '새로 불러올 기록이 없어요');
-    } catch (err) { toast('기록 파일을 읽지 못했어요'); }
+    } catch (err) { try { pruneCustom(); } catch (e2) {} toast('기록 파일을 읽지 못했어요'); }
     fromSetup = false;
   });
 
@@ -2670,7 +2835,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
 
   function histOverview() {
     let h = rangeSeg() + '<div class="ovlist">';
-    ORDER.forEach((ex) => {
+    histEx().forEach((ex) => {
       const { all, pts } = exHist(ex);
       let sub, tail, sp = '<span></span>';
       if (isBw(ex)) {
@@ -2684,16 +2849,17 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
         tail = chIcon(ch);
         sp = spark(pts);
       }
+      if (!ORDER.includes(ex)) sub += ' · 루틴에서 뺌';
       h += '<button type="button" class="ov" data-ex="' + ex + '">' + icon(ex, 32, '') + '<span><b>' + esc(EX[ex].name) + '</b><small>' + esc(sub) + '</small></span>' + sp + tail + '</button>';
     });
     return h + '</div><p class="trend-more">오른쪽 아이콘 = 선택한 기간 동안 올랐는지(↗), 그대로인지(→), 내려갔는지(↘). 맨몸 운동은 완료 횟수예요. 운동을 누르면 그래프와 세트별 기록이 보여요.</p>';
   }
 
   function histDetail() {
-    const ex = HV.ex, i = ORDER.indexOf(ex), bw = isBw(ex), { all, pts, best } = exHist(ex);
+    const HX = histEx(), ex = HV.ex, i = HX.indexOf(ex), bw = isBw(ex), { all, pts, best } = exHist(ex);
     let h = '<div class="hd-nav"><button type="button" class="link" data-h="back">‹ 전체 운동</button><span>' +
       '<button type="button" class="hx" data-h="prevEx" aria-label="이전 운동"' + (i === 0 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-      '<button type="button" class="hx" data-h="nextEx" aria-label="다음 운동"' + (i === ORDER.length - 1 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>';
+      '<button type="button" class="hx" data-h="nextEx" aria-label="다음 운동"' + (i === HX.length - 1 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>';
     h += '<div class="hd-head"><div class="extile">' + icon(ex, 38, '') + '</div><h3>' + esc(EX[ex].name) + '</h3></div>' + rangeSeg();
     if (!all.length) return h + '<p class="empty">아직 이 운동 기록이 없어요.<br>' + (bw ? '세트를 마치면 여기에 쌓여요.' : esc(EX[ex].tip)) + '</p>';
     const tn = dayNum(today()), last = all[all.length - 1];
@@ -2755,12 +2921,13 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
       '<div class="tile"><small>총 세트</small><b>' + data.sets.length + '</b></div></div>';
     h += hm + '<div class="hleg">적게<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i>많이 · 하루에 한 운동 가짓수</div>';
     const info = {};
-    ORDER.forEach((ex) => { exHist(ex).all.forEach((p) => { info[ex + p.date] = p; }); });
+    const HX = histEx();
+    HX.forEach((ex) => { exHist(ex).all.forEach((p) => { info[ex + p.date] = p; }); });
     if (HV.open == null) HV.open = days[0];
     h += '<p class="sec">날짜별 · 최신순</p><div>';
     days.slice(0, HV.more).forEach((ds) => {
-      const ss = by[ds], exs = ORDER.filter((e) => ss.some((s) => s.ex === e)), open = HV.open === ds;
-      const bars = ORDER.map((e) => { const c = ss.filter((s) => s.ex === e).length; return '<i class="' + (c >= SETS ? 'd' : c > 0 ? 'p' : '') + '"></i>'; }).join('');
+      const ss = by[ds], exs = HX.filter((e) => ss.some((s) => s.ex === e)), open = HV.open === ds;
+      const bars = HX.map((e) => { const c = ss.filter((s) => s.ex === e).length; return '<i class="' + (c >= SETS ? 'd' : c > 0 ? 'p' : '') + '"></i>'; }).join('');
       h += '<div class="dcard' + (open ? ' open' : '') + '" id="dc-' + ds + '"><button type="button" data-day="' + ds + '" aria-expanded="' + open + '"><span class="dd"><b>' + md(ds) + '</b><small' + (ds === today() ? ' class="t">오늘' : '>' + wdOf(ds) + '요일') + '</small></span>' +
         '<div class="bars" aria-hidden="true">' + bars + '</div><em>' + exs.length + '개 · ' + ss.length + '세트</em>' + CHEV + '</button>';
       if (open) {
@@ -2803,10 +2970,10 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     const rg = t.closest('[data-range]'); if (rg) { HV.range = Number(rg.dataset.range); HV.sel = -1; renderHist(); return; }
     const hb = t.closest('[data-h]');
     if (hb) {
-      const a = hb.dataset.h, i = ORDER.indexOf(HV.ex);
+      const HX = histEx(), a = hb.dataset.h, i = HX.indexOf(HV.ex);
       if (a === 'back') { HV.ex = null; renderHist(); top(); }
-      if (a === 'prevEx' && i > 0) { HV.ex = ORDER[i - 1]; HV.sel = -1; renderHist(); top(); }
-      if (a === 'nextEx' && i < ORDER.length - 1) { HV.ex = ORDER[i + 1]; HV.sel = -1; renderHist(); top(); }
+      if (a === 'prevEx' && i > 0) { HV.ex = HX[i - 1]; HV.sel = -1; renderHist(); top(); }
+      if (a === 'nextEx' && i < HX.length - 1) { HV.ex = HX[i + 1]; HV.sel = -1; renderHist(); top(); }
       if (a === 'more') { HV.more += 14; renderHist(); }
       return;
     }
@@ -3137,7 +3304,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   /* 픽토그램을 canvas에 (ICONS의 path만 씀 → Path2D) */
   const icP = {};
   function drawIcon(c, ex, x, y, size, ink, ac) {
-    const ps = icP[ex] || (icP[ex] = [...(ICONS[ex] || '').matchAll(/<path([^>]*?)\/>/g)].map((m) => {
+    const ps = icP[ex] || (icP[ex] = [...exIcon(ex).matchAll(/<path([^>]*?)\/>/g)].map((m) => {
       const a = m[1], d = (a.match(/ d="([^"]+)"/) || [])[1], op = (a.match(/opacity="([\d.]+)"/) || [])[1];
       return { p: new Path2D(d || ''), acc: / class="a"/.test(a), op: op ? +op : 1 };
     }));
@@ -3380,8 +3547,8 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
 
   /* ---------- 처음 설정: 가진 덤벨 → 운동 경력 → 첫 세트 안내 (설정에서 다시 열 수 있음) ---------- */
   const askPersist = () => { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {}); } catch (e) {} };
-  let draft = null, setupPage = 1;
-  function openSetup() { draft = cleanCfg(data.cfg); setupPage = 1; drawSetup(); if ($('list').open) $('list').close(); if (!$('setup').open) $('setup').showModal(); }
+  let draft = null, setupPage = 1, rtDraft = { mode: 'def8', pick: null, pend: {} };
+  function openSetup() { draft = cleanCfg(data.cfg); setupPage = 1; if (!data.cfg.done) rtDraft = { mode: data.sets.length && sameArr(ORDER, OLD13) ? 'all13' : 'def8', pick: null, pend: {} }; drawSetup(); if ($('list').open) $('list').close(); if (!$('setup').open) $('setup').showModal(); }
   function drawSetup() {
     const d = draft, all = wsOf(Object.assign({}, d, { off: [] })), n = wsOf(d).length;
     $('cMin').textContent = d.min + 'kg'; $('cMax').textContent = (all.length ? all[all.length - 1] : d.max) + 'kg'; $('cStep').textContent = d.step + 'kg';
@@ -3389,8 +3556,15 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     $('cCount').textContent = '가진 무게 ' + n + '개 · 없는 무게는 눌러서 빼세요';
     document.querySelectorAll('#setup [data-exp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.exp === d.exp)));
     $('cNext1').disabled = n < 1; $('cNext2').disabled = !EXP[d.exp];
+    /* 루틴 고르기(3쪽)는 처음 설정에만 — 이미 쓰는 사람은 운동 목록의 '운동 바꾸기'에서 */
+    const pages = data.cfg.done ? [1, 2, 4] : [1, 2, 3, 4], pi = pages.indexOf(setupPage);
+    $('cNext2').dataset.go = data.cfg.done ? '4' : '3'; $('cBack4').dataset.go = data.cfg.done ? '2' : '3';
     document.querySelectorAll('#setup [data-p]').forEach((x) => { x.hidden = +x.dataset.p !== setupPage; });
-    document.querySelectorAll('#sDots i').forEach((x, i) => x.classList.toggle('on', i < setupPage));
+    document.querySelectorAll('#sDots i').forEach((x, i) => { x.hidden = i >= pages.length; x.classList.toggle('on', i <= pi); });
+    document.querySelectorAll('#setup [data-rt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rt === rtDraft.mode)));
+    $('cRtDef').textContent = DEF8.map((k) => EX[k].short).join(' · ');
+    $('cRt13').textContent = '맨몸·목·손목 운동까지 넣은 긴 루틴 (' + OLD13.length + '개)';
+    $('cRtPick').textContent = rtDraft.pick ? rtDraft.pick.length + '개 골랐어요 · 다시 누르면 고치기' : '운동 ' + Object.keys(EX).filter((k) => !EX[k].custom).length + '개 중에서 고르고, 없으면 직접 추가';
     $('cDone').textContent = data.cfg.done ? '저장' : '시작하기';
     $('cCancel1').hidden = !data.cfg.done; $('cImport').hidden = data.cfg.done;
   }
@@ -3416,10 +3590,18 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
       else if (wsOf(d).length > 1) d.off.push(w);
       buzz(6);
     } else if (k.exp) d.exp = k.exp;
+    else if (k.rt) { if (k.rt === 'pick') { openPick('setup'); return; } rtDraft.mode = k.rt; }
     else if (k.go) setupPage = Number(k.go);
     else if (b.id === 'cImport') { fromSetup = true; $('bkFile').click(); return; }
     else if (b.id === 'cCancel1') { $('setup').close(); return; }
     else if (b.id === 'cDone') {
+      if (!data.cfg.done) {   /* 처음 설정: 고른 루틴 적용 (그냥 '다음'만 눌렀으면 기본 8개) */
+        const keys = rtDraft.mode === 'all13' ? OLD13 : rtDraft.mode === 'pick' && rtDraft.pick && rtDraft.pick.length ? rtDraft.pick : DEF8;
+        Object.keys(rtDraft.pend).forEach((x) => { if (keys.includes(x)) data.custom[x] = rtDraft.pend[x]; else if (!data.custom[x]) delete EX[x]; });
+        rtDraft.pend = {};
+        setRoutine(keys);
+        if (!data.sets.length) data.idx = 0;   /* 처음이면 루틴 첫 운동부터 */
+      }
       data.cfg = cleanCfg(Object.assign({}, d, { done: true })); applyCfg();
       persist(); askPersist(); $('setup').close(); prefill(); render();
       toast(MIN_W + '~' + MAX_W + 'kg 덤벨 ' + WS.length + '개로 추천해요', 3000);
@@ -3428,6 +3610,106 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
     drawSetup();
   });
   $('cfgOpen').addEventListener('click', openSetup);
+
+  /* ---------- 운동 바꾸기 · 직접 추가 (운동 목록에서, 또는 처음 설정의 '직접 고르기') ---------- */
+  const PK = { mode: 'list', sel: [], pend: {}, only: false, ty: 'c', pt: '다리', saved: false };
+  const SV = (d) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  const PK_UP = SV('M6 15l6-6 6 6'), PK_DN = SV('M6 9l6 6 6-6'), PK_RM = SV('M6 6l12 12M18 6L6 18');
+  const kindTxt = (e) => (e.bw ? '맨몸' : e.type === 'c' ? '큰 동작' : '작은 동작') + (e.need ? ' · ' + e.need + ' 필요' : '') + (e.custom ? ' · 직접 추가' : '');
+  const pkMsg = (t, bad) => { const m = $('pkMsg'); m.textContent = t || ''; m.classList.toggle('bad', !!bad); };
+  function openPick(mode) {
+    PK.mode = mode; PK.saved = false;
+    if (mode === 'setup') { PK.sel = rtDraft.pick ? rtDraft.pick.slice() : []; PK.pend = Object.assign({}, rtDraft.pend); }
+    else { PK.sel = ORDER.slice(); PK.pend = {}; if ($('list').open) $('list').close(); }
+    $('pickT').textContent = mode === 'setup' ? '직접 고르기' : '운동 바꾸기';
+    $('pkSave').textContent = mode === 'setup' ? '고르기 끝' : '저장';
+    $('pkName').value = ''; pkMsg('');
+    drawPick(); $('pick').showModal(); $('pick').scrollTop = 0;
+  }
+  function drawPick() {
+    const n = PK.sel.length;
+    $('pkN').textContent = n + '개 · 최대 ' + R_MAX + '개';
+    $('pkSel').innerHTML = n ? PK.sel.map((k, i) => {
+      const e = EX[k], nm = esc(e.short);
+      return '<div class="pkr"><span class="n">' + (i + 1) + '</span>' + icon(k, 28, '') + '<b title="' + esc(e.name) + '">' + esc(e.short) + '</b>' +
+        '<button type="button" data-mv="-1" data-k="' + k + '" aria-label="' + nm + ' 위로"' + (i === 0 ? ' disabled' : '') + '>' + PK_UP + '</button>' +
+        '<button type="button" data-mv="1" data-k="' + k + '" aria-label="' + nm + ' 아래로"' + (i === n - 1 ? ' disabled' : '') + '>' + PK_DN + '</button>' +
+        '<button type="button" class="rm" data-rm="' + k + '" aria-label="' + nm + ' 빼기">' + PK_RM + '</button></div>';
+    }).join('') : '<p class="pkmsg bad">아래에서 1개 이상 골라 주세요</p>';
+    $('pkOnly').setAttribute('aria-pressed', String(PK.only));
+    $('pkLib').innerHTML = PARTS.map((p) => {
+      const ks = Object.keys(EX).filter((k) => EX[k].part === p && (!PK.only || !EX[k].need || PK.sel.includes(k)));
+      if (!ks.length) return '';
+      return '<div class="pkgrp"><p class="sec">' + esc(p) + '</p><div class="pkg">' + ks.map((k) => {
+        const e = EX[k], on = PK.sel.includes(k);
+        return '<button type="button" class="pko" data-tg="' + k + '" aria-pressed="' + on + '">' + icon(k, 28, '') + '<span><b>' + esc(e.name) + '</b><small>' + esc(kindTxt(e)) + '</small></span><em aria-hidden="true">' + (on ? '✓' : '+') + '</em></button>';
+      }).join('') + '</div></div>';
+    }).join('');
+    $('pkTy').querySelectorAll('[data-ty]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ty === PK.ty)));
+    $('pkPt').innerHTML = PARTS.map((p) => '<button type="button" data-pt="' + esc(p) + '" aria-pressed="' + (p === PK.pt) + '">' + esc(p) + '</button>').join('');
+    $('pkSave').disabled = !n;
+  }
+  function pkAdd() {
+    const name = normName($('pkName').value), nk = nameKey(name);
+    if (!name) { pkMsg('운동 이름을 적어 주세요', 1); $('pkName').focus(); return; }
+    if ([...name].length > NAME_MAX) { pkMsg('이름은 ' + NAME_MAX + '자까지예요', 1); return; }
+    if (Object.keys(EX).some((k) => nameKey(EX[k].name) === nk || nameKey(EX[k].short) === nk)) { pkMsg('같은 이름의 운동이 이미 있어요', 1); return; }
+    if (PK.sel.length >= R_MAX) { pkMsg('루틴엔 최대 ' + R_MAX + '개까지 넣을 수 있어요', 1); return; }
+    const k = 'u_' + uid().toLowerCase().replace(/[^a-z0-9]/g, ''), d = { name, type: PK.ty, part: PK.pt };
+    PK.pend[k] = d; EX[k] = exOfCustom(d); PK.sel.push(k);
+    $('pkName').value = '';
+    drawPick(); pkMsg("'" + name + "' 추가했어요 · " + (PK.mode === 'setup' ? "'고르기 끝'" : "'저장'") + '을 누르면 루틴에 들어가요');
+    buzz(10);
+  }
+  $('pick').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = b.dataset;
+    if (k.tg) {
+      const i = PK.sel.indexOf(k.tg);
+      if (i >= 0) PK.sel.splice(i, 1);
+      else if (PK.sel.length >= R_MAX) { pkMsg('루틴엔 최대 ' + R_MAX + '개까지 넣을 수 있어요', 1); return; }
+      else PK.sel.push(k.tg);
+      pkMsg(''); buzz(6);
+    } else if (k.mv) {
+      const i = PK.sel.indexOf(k.k), j = i + Number(k.mv);
+      if (i < 0 || j < 0 || j >= PK.sel.length) return;
+      [PK.sel[i], PK.sel[j]] = [PK.sel[j], PK.sel[i]]; buzz(6);
+    } else if (k.rm) { PK.sel = PK.sel.filter((x) => x !== k.rm); pkMsg(''); buzz(6); }
+    else if (b.id === 'pkOnly') PK.only = !PK.only;
+    else if (k.ty) PK.ty = k.ty;
+    else if (k.pt) PK.pt = PARTS.includes(k.pt) ? k.pt : PK.pt;
+    else if (b.id === 'pkAdd') { pkAdd(); return; }
+    else if (b.id === 'pkCancel') { $('pick').close(); return; }
+    else if (b.id === 'pkSave') { pkSave(); return; }
+    else return;
+    const y = $('pick').scrollTop; drawPick(); $('pick').scrollTop = y;
+    if (k.mv) { const f = $('pkSel').querySelector('[data-k="' + k.k + '"][data-mv="' + k.mv + '"]'); if (f && !f.disabled) f.focus(); }
+  });
+  $('pkName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pkAdd(); } });
+  function pkSave() {
+    if (!PK.sel.length) { pkMsg('1개 이상 골라 주세요', 1); return; }
+    PK.saved = true;
+    if (PK.mode === 'setup') {
+      rtDraft.pend = {};
+      Object.keys(PK.pend).forEach((x) => { if (PK.sel.includes(x)) rtDraft.pend[x] = PK.pend[x]; else if (!data.custom[x]) delete EX[x]; });
+      rtDraft.pick = PK.sel.slice(); rtDraft.mode = 'pick';
+      $('pick').close(); drawSetup(); return;
+    }
+    Object.keys(PK.pend).forEach((x) => { if (PK.sel.includes(x)) data.custom[x] = PK.pend[x]; else if (!data.custom[x]) delete EX[x]; });
+    const same = sameArr(PK.sel, ORDER);
+    flushSwap(); hideDone();
+    setRoutine(PK.sel);
+    if (HV.ex && !EX[HV.ex]) HV.ex = null;
+    persist(); $('pick').close(); prefill(); render();
+    toast(same ? '그대로예요' : '루틴을 바꿨어요 · ' + ORDER.length + '개 · 지금 ' + EX[curEx()].short, 2600);
+  }
+  /* 저장 없이 닫으면(취소·닫기·바깥 누름) 새로 추가한 운동도 버림 */
+  $('pick').addEventListener('close', () => {
+    if (PK.saved) return;
+    Object.keys(PK.pend).forEach((x) => { if (!data.custom[x] && !(PK.mode === 'setup' && rtDraft.pend[x])) delete EX[x]; });
+    PK.pend = {};
+  });
+  $('pickOpen').addEventListener('click', () => openPick('list'));
 
   /* 2주 시험 결과: 운동한 날 수·세트 수·마지막 날짜만 (이름·기록 내용 없음) */
   $('trialCopy').addEventListener('click', async () => {
@@ -3441,7 +3723,7 @@ dialog{overflow-x:hidden}   /* 닫기 버튼 터치 영역(::after −8px)이 2p
   });
 
   /* 자동 시험용(주소에 ?test=1일 때만): 추천 계산을 밖에서 부를 수 있게 */
-  if (/[?&]test=1/.test(location.search)) window.__dbp = { suggestAt, backoff, calib, data: () => data, save: saveLocal, applyCfg, cleanCfg, ws: () => WS.slice(), e10 };
+  if (/[?&]test=1/.test(location.search)) window.__dbp = { suggestAt, backoff, calib, data: () => data, save: saveLocal, applyCfg, cleanCfg, ws: () => WS.slice(), e10, ex: () => EX, order: () => ORDER.slice(), dayLap: () => dayLap(), todayStat: () => todayStat(), suggest: (e) => suggest(e) };
 
   /* ---------- boot ---------- */
   document.addEventListener('visibilitychange', () => {
